@@ -1,0 +1,72 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: #D071f9;
+}
+
+.center{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /*keeps exactly in the middle of the screen.*/
+    width: 400px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.center h1{
+    text-align:center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid silver; /*horizontal line below Login text*/
+}
+
+.form{
+    padding-bottom: 15px;    /*gap below the text "New Member ? SignUp Here*/
+    margin: 0 20px; /* right and left margin of the form*/
+    text-align: center; /*alignment of the text of the form*/ 
+}
+
+.textfield{
+    width: 100%;
+    height: 50px;
+    font-size: 18px;
+    border: 2px solid #D071f9;
+    border-radius: 5px;
+    box-sizing: border-box;
+    padding-left: 10px;
+    margin: 7px;
+}
+
+.btn{
+    width: 100%;
+    height: 50px;
+    background-color: #D071f9;
+    font-size: 20px;
+    margin: 7px;
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+
+.btn:hover{
+    background-color: #0a63d8;
+}
+
+.forgotpass{
+    font-size: 16px;
+    padding: 4px 0 ; /* top & bottom = 4px, left & right = 0 */
+    margin: 3px; /*equal margin 3px along top, bottom, left, and right margin*/
+
+}
+
+.link{
+    text-decoration: none;
+    color: #0a63d8;
+}
+
+@media (max-width: 470px) /*whenever the width becomes 470px, other attributs mentioned below appears*/
+{
+    .center{
+        width: 88%; /*Whenever the width becomes 470 px, the form having the width 88% appears*/
+    }
+}
