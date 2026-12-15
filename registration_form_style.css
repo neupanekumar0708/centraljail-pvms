@@ -1,0 +1,190 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #D071F9;
+    padding: 0 10px;
+}
+
+.container{
+    /*border: 2px solid black;*/
+    max-width: 500px;
+    width: 100%;
+    background-color: white;
+    margin: 20px auto;
+    padding: 30px;
+    box-shadow: 5px 5px 2px rgba(0,0,0,0.5);
+}
+
+.container .title{      /*We can specify with just .title but we are using .container .title because if we use just .title then it will affect all the titles in the page but we want to affect only the title in the container*/
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: #D071F9;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.container .form{
+    width: 100%;
+
+}
+
+.container .form .input_field{
+    margin-bottom: 15px;  /*margin-bottom is used to give space between the input fields*/
+    display: flex;  /*display:flex is used to align the label and input field in a row*/
+    align-items: center;  /*align-items:center is used to align the label and input field in the center*/
+}
+
+.container .form .input_field label{
+    /*border: 2px solid black;*/
+    width: 200px;
+    margin-right: 10px;
+    font-size: 14px;
+}
+
+.container .form .input_field .input,
+.container .form .input_field .textarea
+{
+    width: 100%;
+    outline: none; /*outline:none is used to remove the outline of the input field when it is focused or clicked*/
+    border: 1px solid #D071F9;
+    font-size: 15px;
+    padding: 8px 10px; /*padding 8px is given to top and bottom and 10px is given to left and right of the input field*/
+    border-radius: 3px; /*border-radius is used to give rounded corners to the input field*/
+    transition: all 0.5s ease; /*transition is used to give a smooth transition effect when the input field is focused or clicked*/
+}
+
+.container .form .input_field .textarea{
+    resize: none; /*resize:none is used to remove the resize option from the textarea, i.e., the user cannot resize it*/
+    height: 70px; /*height is used to give the height of the textarea*/
+}
+
+.container .form .input_field .custom_select{
+    position: relative; /*position:relative is used to position the selectbox relative to its parent element*/
+    width: 100%;
+    height: 37px;
+}
+
+.container .form .input_field .custom_select select{
+    -webkit-appearance: none;  /*  -webkit-appearance:none is used to remove the default appearance of the selectbox in webkit browsers like Chrome and Safari*/
+    appearance: none;    /* appearance:none is used to remove the default appearance of the selectbox*/
+    width: 100%;
+    height: 100%;
+    border: 1px solid #D071F9;
+    border-radius: 3px;
+    outline: none;
+}
+
+.container .form .input_field .custom_select:before{      /*custom_select:before is used to create a pseudo element before the selectbox, i.e., the arrow icon*/
+    content: "";
+    position: absolute;
+    top: 12px;
+    right: 10px;
+    border: 8px solid black;
+    border-color: #D071F9 transparent transparent transparent;  /*border-color is used to give color to the border of the pseudo element, i.e., the arrow icon*/
+    pointer-events: none;  /*pointer-events:none is used to make the pseudo element unclickable, i.e., the user cannot click on the arrow icon*/
+}
+
+.container .form .input_field .input:focus,
+.container .form .input_field .textarea:focus,
+.container .form .input_field select:focus
+{
+    border: 1px purple solid;  /*border:1px purple solid is used to change the border color of the input field when it is focused or clicked*/
+
+}
+
+.container .form .input_field p{
+    font-size: 14px;
+    color: #757575;
+}
+
+.container .form .input_field .check{
+    width: 15px;   
+    height: 15px;
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.container .form .input_field .check input[type="checkbox"]{  /*input[type="checkbox"] is used to select the checkbox input field*/
+    position: absolute;
+    top: 0; /*top:0 is used to position the checkbox at the top of the parent element*/
+    left: 0; /*left:0 is used to position the checkbox at the left of the parent element*/
+    opacity: 0;  /*opacity:0 is used to make the checkbox invisible*/
+}
+
+.container .form .input_field .check .checkmark{
+    width: 15px;
+    height: 15px;
+    border: 1px solid #D071F9;
+    display: block;
+    position: relative;
+}
+
+.container .form .input_field .check .checkmark:before{
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    width: 5px;
+    height: 2px;
+    border: 2px solid;
+    border-color: transparent transparent white white;
+    transform: rotate(-45deg);
+}
+
+.container .form .input_field .check input[type="checkbox"]:checked ~ .checkmark{
+    background: #D071F9;
+}
+
+.container .form .input_field .check input[type="checkbox"]:checked ~ .checkmark:before{
+    display: block;
+}
+
+.container .form .input_field .btn{
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    background: #D071F9;
+    color: white;
+    cursor: pointer;
+    border-radius: 3px;
+    outline: none;
+}
+
+.container .form .input_field:last-child{ /*last-child is used to select the last input field in the form*/
+   margin-bottom: 0; /*margin-bottom:0 is used to remove the margin-bottom of the last input field in the form*/ 
+}
+
+.container .form .input_field .btn:hover{
+    background: purple;
+}
+
+.login_btn{
+    text-align: center;
+    color: blue;
+}
+.login_btn a:hover{
+    font-weight: bold;
+}
+
+
+
+@media (max-width: 420px){
+    .container .form .input_field{
+        flex-direction: column;  /*flex-direction:column is used to align the label and input field in a column*/
+        align-items: flex-start;  /*align-items:flex-start is used to align the label and input field at the start of the container*/
+    }
+
+    .container .form .input_field label{
+        margin-bottom: 5px;  /*margin-bottom:5px is used to give space between the label and input field*/
+    }
+
+    .container .form .input_field.terms{
+        flex-direction: row;  /*flex-direction:row is used to align the checkbox and the text in a row*/
+    }
+}
